@@ -84,12 +84,12 @@ export default function GuiaAlistamento2027Page() {
           </div>
         </section>
 
-        <section id="conteudo" className="mt-16 rounded-3xl border border-white/10 bg-[#121212] p-6 sm:p-10">
+        {submitted && <section id="conteudo" className="mt-16 rounded-3xl border border-white/10 bg-[#121212] p-6 sm:p-10">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#9dd95c]">Conteúdo do guia</p>
           <h2 className="mt-3 text-3xl font-bold">O que você precisa entender primeiro</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-3">{["Documentos", "Etapas", "Preparação"].map((title, index) => <article key={title} className="rounded-2xl border border-white/10 bg-black/20 p-5"><span className="text-sm font-bold text-[#9dd95c]">0{index + 1}</span><h3 className="mt-3 text-xl font-bold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-zinc-400">Orientações iniciais para você organizar sua próxima decisão com mais segurança.</p></article>)}</div>
           <p className="mt-8 border-t border-white/10 pt-6 text-sm leading-relaxed text-zinc-400">O Quartel Digital é independente e não representa a Marinha, o Exército, a Aeronáutica ou qualquer órgão público. Para regras oficiais, consulte o portal do serviço militar.</p>
-        </section>
+        </section>}
       </div>
     </main>
   );
