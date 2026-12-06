@@ -15,6 +15,7 @@ export async function POST(request: Request) {
       email: normalize(body.email, 160).toLowerCase(),
       interest: normalize(body.interest, 30),
       source: normalize(body.source, 40) || "instagram",
+      medium: normalize(body.medium, 40) || "direct",
       campaign: normalize(body.campaign, 80) || "alistamento-2027",
       keyword: normalize(body.keyword, 30) || "GUIA",
       consent: body.consent === true,
