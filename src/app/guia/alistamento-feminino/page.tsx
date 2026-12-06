@@ -14,14 +14,16 @@ export default function AlistamentoFemininoGuidePage() {
     setLoading(true);
     setError("");
     const form = new FormData(event.currentTarget);
+    const searchParams = new URLSearchParams(window.location.search);
     const payload = {
       name: String(form.get("name") || "").trim(),
       whatsapp: String(form.get("whatsapp") || "").trim(),
       email: String(form.get("email") || "").trim(),
       interest: "alistamento-feminino",
       consent: form.get("consent") === "on",
-      source: "instagram",
-      campaign: "alistamento-feminino-2027",
+      source: searchParams.get("utm_source") || "instagram",
+      medium: searchParams.get("utm_medium") || "direct",
+      campaign: searchParams.get("utm_campaign") || "alistamento-feminino-2027",
       keyword: "GUIA",
     };
 
@@ -56,9 +58,7 @@ export default function AlistamentoFemininoGuidePage() {
             <div>
               <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#9dd95c]">Alistamento militar feminino</p>
               <h1 className="max-w-2xl text-4xl font-black leading-tight sm:text-6xl">Por onde começar?</h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-zinc-300">
-                Receba o guia gratuito com uma visão clara das etapas, prazos, documentos e cuidados iniciais para quem quer entender o alistamento feminino em 2027.
-              </p>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-zinc-300">Receba o guia gratuito com uma visão clara das etapas, prazos, documentos e cuidados iniciais para quem quer entender o alistamento feminino em 2027.</p>
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
                 {["Quem pode se alistar", "Prazos e documentos", "Como acompanhar as etapas", "Checklist de preparação"].map((item, index) => (
                   <div key={item} className="rounded-xl border border-white/10 bg-white/[0.04] p-4 text-sm text-zinc-200">
